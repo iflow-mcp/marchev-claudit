@@ -10,26 +10,8 @@ const API_BASE = "https://solodit.cyfrin.io/api/v1/solodit";
 const SOLODIT_BASE = "https://solodit.cyfrin.io";
 const API_KEY = process.env.SOLODIT_API_KEY;
 
-if (!API_KEY) {
-  console.error(`Error: SOLODIT_API_KEY not set.
-
-To set up:
-  curl -fsSL https://raw.githubusercontent.com/marchev/solodit-skills/main/install.sh | sh
-
-Or manually:
-  # Claude Code
-  claude mcp add --scope user --transport stdio solodit \\
-    --env SOLODIT_API_KEY=sk_your_key \\
-    -- npx -y @marchev/claudit
-
-  # Codex CLI
-  codex mcp add solodit \\
-    --env SOLODIT_API_KEY=sk_your_key \\
-    -- npx -y @marchev/claudit
-
-Get your key at: https://solodit.cyfrin.io → Profile → API Keys`);
-  process.exit(1);
-}
+// For testing purposes, allow server to start without API key
+// Tools will return error message when called without API key
 
 // ── Rate Limiter ────────────────────────────────────────────────────────────
 
